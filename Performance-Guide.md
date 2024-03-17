@@ -207,3 +207,6 @@ Removing mods from a list is your last resort and not something I would recommen
 
 * Alternatively you can use xedith to remove the master requirement from a plugging. This is the way I personally do it. Check out this guide: https://github.com/LivelyDismay/Learn-To-Mod/blob/main/lessons/Remove%20a%20Master.md. _**-Warning-**_ this is a destructive process _**-Warning-**_.
 
+# Changelog
+- add warning about CS v8 on Linux (17/03/2024)
+
