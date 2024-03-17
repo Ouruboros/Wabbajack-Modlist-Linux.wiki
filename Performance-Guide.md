@@ -1,4 +1,5 @@
 # START HERE
+_by Ouruboros, with help from Arnold, Charlistic and Omni_
 
 This guide is here to help increase the performance of Wabbajack lists on the Steam Deck, but the same steps also work for any Windows or Linux machine. I do all my modifications on Windows, but the tools/steps used should in theory also work on linux with some modifications depending on your set-up. 
 
@@ -46,7 +47,7 @@ For the GPU you will want to look at the percentages, 95+ will likely mean you h
 
 # Replacing ENB with Community Shaders (Skyrim SE)
 
-Community Shaders is an Skyrim SE alternative to ENB that offers a couple of advantages over ENB, most important better performance and linux compatibility. It’s also relatively new and doesn’t have all of the same features from the ENB, but more is always being added. _**Community Shaders 8 and later are broken on Linux/Steam Deck, you need to get an earlier version.**_ Also you want to make sure you have the dependencies installed from here to your prefix/compact data: https://github.com/Omni-guides/Wabbajack-Modlist-Linux/wiki/ENB,-Reshade-and-Community-Shaders.
+Community Shaders is an Skyrim SE alternative to ENB that offers a couple of advantages over ENB, most important better performance. It’s also relatively new and doesn’t have all of the same features from the ENB, but more is always being added. _**Community Shaders 8 and later are broken on Linux/Steam Deck, you need to get an earlier version.**_ Also you want to make sure you have the dependencies installed from here to your prefix/compact data: https://github.com/Omni-guides/Wabbajack-Modlist-Linux/wiki/ENB,-Reshade-and-Community-Shaders.
 
 ## Step 1 - Removing the ENB
 
@@ -135,7 +136,7 @@ Now download the required file you need for DLSS or FSR, they are linked on the 
 
 Install Skyrim Upscaler (https://www.nexusmods.com/skyrimspecialedition/mods/80343) or Fallout 4 Upscaler (https://www.nexusmods.com/fallout4/mods/68586) as you would any mod. It’s a skse plugin, so you don’t need to worry about the load order. Do make sure that you have all the mods installed that the Upscaler needs, you can find them on the nexus page under Requirements. You can use the search function within MO2 to check.
 
-![17](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/77e045d5-ed8e-4ae5-841c-9bba2599f461)
+![6](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/192d0055-fbbd-478d-98a5-a47e399a1c06)
 
 Now double click on the mod and go to the INI Files tab, make sure that either FSR or DLSS is selected based on your earlier choice. You don’t have to worry about the other settings, you can set those in game by opening the menu with END.
 
@@ -185,7 +186,7 @@ Open DynDOLOD in MO2 and when it’s done loading click on Advanced Mode if you 
 Now click on OK and now you will need to wait for at least an hour and maybe more, when done click on Zip and Exit. You will likely find this zip fill in (install folder)/tools/DynDOLOD\DynDOLOD_Output or an alternative location that you choose in DynDOLOD. Drag this zip file into MO2 and place it under the included DynDOLOD output, then turn it on. Make sure the .esp and .esm from DynDOLOD are in the same place in the load order as they were at the start and are toggled on. You can peek at the built in profile to learn where they were in the load order. Also don’t forget to turn on the plugins you might have disabled in the first part
 
 # Removing mods from a list (Skyrim SE/Fallout 4)
-Removing mods from a list is your last resort and not something I would recommend you do. There is a lot you can break and YOU are responsible for any changes/removals you make. The steps you need to take are also something that is highly dependent on the list and mod you are trying to remove. But here is a list of some tips and things to be aware of.
+Removing mods from a list is your last resort and not something I would recommend you do. There is a lot you can break and **_YOU_** are responsible for any changes/removals you make. The steps you need to take are also something that is highly dependent on the list and mod you are trying to remove. But here is a list of some tips and things to be aware of.
 
 * Most textures can be safely removed, because they don’t have any plugins. They are just a collection of texture files. You can check by double clicking the mod in MO2 and looking under the Optional ESPs tab, if there are no .esp, .esm, or .esl you are safe.
 
@@ -202,7 +203,7 @@ Removing mods from a list is your last resort and not something I would recommen
 
 * In other cases it involves a patch between mods that you might no longer need, you can just turn those off. Depending on what you mod you removed
 
-* You can try the following guides to help resolve the issue. First start with Making an empty esp: https://www.canva.com/design/DAF10-6Maj0/dtRmf4QivMqNAV6q7yhCJQ/edit and follow that up with Basic SSE Editing: https://www.canva.com/design/DAF10pUrC0Y/KmR7s0xcYKjj_W_ZDPblsQ/edit. -Warning- this is a destructive process -Warning-.Thanks to Setlot in Jolly Co-OP for making these guides.
+* You can try the following guides to help resolve the issue. First start with Making an empty esp: https://www.canva.com/design/DAF10-6Maj0/dtRmf4QivMqNAV6q7yhCJQ/edit and follow that up with Basic SSE Editing: https://www.canva.com/design/DAF10pUrC0Y/KmR7s0xcYKjj_W_ZDPblsQ/edit. _**-Warning-**_ this is a destructive process _**-Warning-**_. _Thanks to Setlot in Jolly Co-OP for making these guides._
 
-* Alternatively you can use xedith to remove the master requirement from a plugging. This is the way I personally do it. Check out this guide: https://github.com/LivelyDismay/Learn-To-Mod/blob/main/lessons/Remove%20a%20Master.md. -Warning- this is a destructive process -Warning-.
+* Alternatively you can use xedith to remove the master requirement from a plugging. This is the way I personally do it. Check out this guide: https://github.com/LivelyDismay/Learn-To-Mod/blob/main/lessons/Remove%20a%20Master.md. _**-Warning-**_ this is a destructive process _**-Warning-**_.
 
