@@ -31,7 +31,7 @@ Before you start any of the guides, there are a couple of points you need to be 
 
 This and other steps might look a bit different based on the skin that is used in the list, but the buttons should be in the same place. The same is true for all steps in this guide.
 
-## Performance cheat sheet:
+## Performance cheat sheet
 You will want to start with a guide that helps resolve the biggest bottleneck you have on your system and then move on to the next bottleneck you can see, until you are happy with your fps. To find the bottleneck with your Wabbajack list you will need to use a performance monitoring tool. On the Steam Deck you can use the build in tool, click _the button with the 3 dots under the trackpad_-> _lighting bold_ -> _Performance Overlay 2_. On linux you can use MangoHud: https://github.com/flightlessmango/MangoHud and for Windows there is MSI Afterburner: https://www.msi.com/Landing/afterburner/graphics-cards. 
 
 For the GPU you will want to look at the percentages, 95+ will likely mean you have a GPU bottleneck. For Vram you will want to check how most of the total is used, if you are near or at the max you have a bottleneck. On the Steam Deck Vram and ram share the same 16gb, so you will need to look at both. A CPU bottleneck is harder to see, because of the lack of proper multicore support. Resulting in low cpu usages, while still running into a bottleneck on modern CPUs. The best way to tell is to see if the CPU percentage stays locked, while your fps is going down. Good places to test are Riverwood, Falkreath, Whiterun stables and Solitude docks.
