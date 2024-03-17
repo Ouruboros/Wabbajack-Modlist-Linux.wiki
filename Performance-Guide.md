@@ -27,6 +27,7 @@ Before you start any of the guides, there are a couple of points you need to be 
 ![1](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/bde31b66-31f1-4905-944d-98a112e1bea8)
 
 ![2](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/87cd28c6-df81-46fe-844b-8b3f01026ca5)
+
 This and other steps might look a bit different based on the skin that is used in the list, but the buttons should be in the same place. The same is true for all steps in this guide.
 
 ## Performance cheat sheet:
@@ -42,3 +43,166 @@ For the GPU you will want to look at the percentages, 95+ will likely mean you h
 | Optimization of textures with vRAMr | Skyrim SE | Vram | A lower texture resolution. The impact will depend on your resolution, screen size, and how close you get to the texture. Not really that noticeable on the Steam Deck. |
 | Running DynDOLOD with a lower preset | Skyrim SE | GPU and CPU | Will make distant stuff more closer in look to vanilia. Not really that noticeable on the Steam Deck. |
 | Removing mods from a list | Skyrim SE or Fallout 4 | - | Will depend on what you remove. |
+
+# Replacing ENB with Community Shaders (Skyrim SE)
+
+Community Shaders is an Skyrim SE alternative to ENB that offers a couple of advantages over ENB, most important better performance and linux compatibility. It’s also relatively new and doesn’t have all of the same features from the ENB, but more is always being added. _**Community Shaders 8 and later are broken on Linux/Steam Deck, you need to get an earlier version.**_ Also you want to make sure you have the dependencies installed from here to your prefix/compact data: https://github.com/Omni-guides/Wabbajack-Modlist-Linux/wiki/ENB,-Reshade-and-Community-Shaders.
+
+## Step 1 - Removing the ENB
+
+To start you will need to remove the ENB series files itself, how you need to do this will depend on the list. Some lists will have it as a mod within MO2, in others it will be a part of the stockgame folder. You can check by clicking on Data in MO2 and scroll down to the root folder, you are looking for the following files: d3d11.dll, d3dcompiler.dll, enblocal and enbseries. MO2 will show you what mods they came from, turn that mod off in the left panel. If they are not there, you will need to delete them from the stockgame folder, but make a back-up of the folder before you change anything. You can find the stockgame in the install folder of your mod list, it will likely have stock, game, root and/or skyrim in the name. You know you have the right folder when you see the SkyrimSE.exe.
+
+![3](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/d00394fa-2341-4f62-968b-db0658903988)
+![4](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/448223c9-4699-4967-84e0-458eb7ce42f9)
+![31](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/42b94afa-61b7-4e68-a3b5-ccbedd3d9dc0)
+
+Within MO2 there are likely going to be more mods with ENB in their names, these are fine to be kept in place. You only need to remove the ENB series files and the dll’s.
+
+## Step 2 - Installing Community Shaders
+
+Community Shaders nexus page can be found here: https://www.nexusmods.com/skyrimspecialedition/mods/86492. You don’t have to do anything special to install, just do it as you would any other mod in MO2. I recommend making a new separator to place the mod in, named something like CS, you can do this by Right clicking on separator in the modlist and going to All mods -> Create separate above. It’s a skse plugin, so you don’t need to worry about the load order. Do make sure that you have all the mods installed that CS needs, you can find them on the nexus page under Requirements. You can use the search function at the bottom of MO2 to check. If you are worried about Auto Parallax, it will not cause any issue if you install it on a list without parallax textures.
+
+![5](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/007fed97-5467-4249-a90c-820402024c8c)
+![6](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/478c918b-98c0-42c6-87e3-e45c5503b633)
+
+## Step 3 - Adding Reshade
+
+_Some lists already come with their own Reshade set-up even if they don’t come with CS, if that is the case you can skip this part._
+
+Reshade can be found here: https://reshade.me/ and helps fill in some of the gaps left by the ENB, you will want to download the one just named Reshade. To install it run the setup exe you downloaded from the website. Click on Browse and then you will have one of two options, depending on the list. You will either need to select the SkyrimSE.exe in a stockgame folder (a separate install of Skyrim, often with a lower version then Steam e.g. 1.5.97 or 1.6.640) or within your Skyrim SE install in Steam. You can check which of these two options you need by clicking on the spanner at the top of MO2, then click on Paths. Look at Managed Game at the bottom, if steamlibrary is a part of the file path there is no stockgame folder. If the file path looks something like the screenshot then you have a stockgame folder.
+
+![7](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/aeb437aa-c86c-40ab-a522-0b9b5063c37e)
+![8](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/1574d83e-c295-492f-aae2-bec31ccc2201)
+![9](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/3dae5349-5b9f-4d97-b614-2d635943fdbc)
+
+Click on next and select DirectX 10/11/12. Here you have two options, if you already have a preset in mind you can just select that with the Browse button. If not, just click on Uncheck all and then Check all, followed by Next. Now you have set-up a Reshade.
+
+![10](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/6a1eceea-aeaa-471c-8c15-3a7dd10244ef)
+![11](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/d69a709b-35cf-43f6-a3eb-3f16d7ee9ae9)
+
+**If you are lucky you have a stockgame folder and you can skip this**. You will need to create a new mod in MO2, by right clicking All Mods -> Create empty mod inside. Name it some like Reshade. Right click on that mod and then Open in Explorer add a folder called Root. Add to that folder all the stuff that Reshade has added to your Skyrim SE install folder: reshade-shaders, dxgi.dll, Reshade.ini and ReShadePreset.ini. See the screenshot for an example. I recommend you drag this new mod to the same separator as CS.
+
+![32](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/509e5548-e5b1-47c4-8e02-f952124b807a)
+![18](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/b5c133db-0d08-4c0a-a8b5-2be0f0c5889d)
+![13](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/d0547fa8-d80a-49b4-a961-396073e28e89)
+
+You will now need to find a reshade profile, you can select any from nexus that you find interesting or even make your own. I would recommend finding something that supports CS + the light and weather mods that are in the list. But reshade profiles don’t have hard requirements like other mods and you can try one that doesn’t support the mod in the list, the profile will only interact with reshade and nothing else. The only issue is that stuff might look off. The .ini from the profile needs to be placed in the root (the location of the SkyrimSE.exe), if you don’t have a stockgame you can add them to the root folder of the Reshade mod you made. 
+
+## Step 4 - Reshade and CS addons/modifications
+
+CS has a lot of addons you might want to try and are just as easy to install as the main mod, just make sure there are below CS in MO2. _**ANY CS addons are windows only for now.**_ Light Limit Fix (https://www.nexusmods.com/skyrimspecialedition/mods/99548) and SSE ReShade Helper (https://www.nexusmods.com/skyrimspecialedition/mods/78961) are two that I strongly recommend installing. The first makes ENB lights work with CS and the latter prevents reshade from messing with the menus. Any other comes down to taste and what your reshade profile recommends to get the same look. It’s something I recommend you play around with, but you will want to install most of them if you want something similar to an ENB.
+
+In game you can make changes to both your reshade setup and CS. HOME will open the reshade menu and END for CS, feel free to play around with the options if you want. This menu also is where you can switch between profiles for Reshade, by switching them at the top of the menu. Just click on the name and then select the .ini you add to the root. I also recommend turning on the Performance Mode if you are on a Steam Deck.
+
+![12](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/5270b048-5d84-4820-a203-a5b6d3433cdb)
+![33](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/4d7e13fd-431d-4dff-b02c-086e4fe4f789)
+
+# Using Bethin Pie to make a performance ini (Skyrim SE/Fallout 4)
+
+Bethin Pie is a program designed for better editing of the ini (game settings) file than the Skyrim SE/Fallout 4 launcher, both to increase the performance or graphics of a modded install.
+
+## Step 1 - Setup Bethini Pie
+
+Bethini Pie can be found here: https://www.nexusmods.com/site/mods/631, but there is a decent chance that it’s already part of the list you are trying. Check the tools folder within your list to be sure. Download the file and extract it to wherever you like.
+
+Launch the Bethini exe and select your game. Then you will need to point it to the location of your game ini’s, they are located in the profiles folder within the install folder of your Wabbajack list. Select the skyrim.ini in the folder named the same as the profile you made at the start of these guides.
+
+![14](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/f9b3dacb-004a-4481-b247-d928d75951dd)
+![15](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/084e8aac-5aa5-4d06-b414-0cfab37813a2)
+
+## Step 2 - How to use Bethini
+
+You should now see all the settings you can change. Changing them by hand is an option, but I would recommend sticking to the Bethini Presets, first try Medium and work your way to Poor. Be sure to check any lighting mods, weather mods, and reshade profile for any recommended setting changes they make. Dubble check there are still in place after selecting the presets, to preserve the look of the list, but you can skip this if you just want the extra performance. Don’t forget to click, file -> save before you quit Bethini.
+
+![16](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/8e7ca806-4cea-4a5a-97db-5b0b0e76156d)
+![34](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/d6c23128-a915-4d0f-b1ea-8a3f654133c8)
+
+# Installing the Upscaler mod (Skyrim SE/Fallout 4)
+The Upscaler mod will add FSR, DLSS or XeSS to your installed list, helping with any issue stemming from GPU performance. I recommend DLSS for Nvidia users (20XX and newer) and FSR for anybody else. _**This will not work with an ENB installed.**_
+
+## Step 1 - Install UpscalerBasePlugin
+
+UpscalerBasePlugin can be found here: https://www.nexusmods.com/site/mods/502 and will work both with Skyrim and Fallout. Download and install it as you would any mod, MO2 will likely give you a warning, ignore those and make sure it’s installed as shown in the screenshot. If you don’t get a warning click on manual and again make sure it’s the same as the screenshot.
+
+![17](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/6ff75eb5-16af-4a0f-86b0-1b63f225721f)
+
+Now download the required file you need for DLSS or FSR, they are linked on the mod page. Back in MO2 right click on UpscalerBasePlugin and then Open in Explorer. Add the unzipped files you downloaded to the UpscalerBasePlugin folder.
+
+![18](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/28676778-2713-440b-904d-b7312abe6120)
+![19](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/c8e86a56-2a2b-460c-b31a-e83dad567ef2)
+
+## Step 2 - Setting up the Upscaler
+
+Install Skyrim Upscaler (https://www.nexusmods.com/skyrimspecialedition/mods/80343) or Fallout 4 Upscaler (https://www.nexusmods.com/fallout4/mods/68586) as you would any mod. It’s a skse plugin, so you don’t need to worry about the load order. Do make sure that you have all the mods installed that the Upscaler needs, you can find them on the nexus page under Requirements. You can use the search function within MO2 to check.
+
+![17](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/77e045d5-ed8e-4ae5-841c-9bba2599f461)
+
+Now double click on the mod and go to the INI Files tab, make sure that either FSR or DLSS is selected based on your earlier choice. You don’t have to worry about the other settings, you can set those in game by opening the menu with END.
+
+![20](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/ff7971de-c01c-4af4-b4ae-a16695319472)
+
+# Optimization of textures with vRAMr (Skyrim SE)
+vRAMr is a great tool that makes it easy to reduce the resolution of textures within a modded install of Skyrim SE. Especially helpful when your vram is quickly filling up, but I will not cover how to use it here. Instead use the great pdf guide made for the tool, that you can find in the same places as the tool: https://www.nexusmods.com/skyrimspecialedition/mods/90557. It will cover everything from setting it up in MO2 to using it.
+
+I recommend using the layered option when you are in the first part of the guide. The profile folder can be found at the root of the install folder of the list you are using, select the folder named the same as the profile you made at the start. See the screenshot for an example. During the second part of the guide you will be asked to select the texture resolutions, I would recommend the performance option for a Steam Deck.
+
+![21](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/725f1792-6ff0-408b-a853-1f0d2f8d0598)
+![22](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/52ca82d9-73ab-4818-b12a-0641a3e8432f)
+
+Lastly, two warnings. First this will take a couple of hours before you are done. Second it will take up a fairly large chuck of your ssd/hdd and increase the size of the list.
+
+# Running DynDOLOD with a lower preset (Skyrim SE)
+
+DynDolod is a tool for the setup of custom and better looking Lods (distant stuff like buildings and trees) for Skyrim SE. The higher the settings that were used when generating the Lods, the higher the performance cost. That is why rerunning the tool with lower settings can help increase performance. I will not cover how to set it up, because every list I use already comes with its setup, but it’s often hidden in the ui. Click on the gears/arrow in MO2 to fix that, then go to the tool and uncheck hide in user interface. Check here if you do need to set up the tool: https://www.youtube.com/watch?v=encZYHEeQrQ.
+
+![29](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/554acac6-237c-4db6-9932-c434a174a642)
+![28](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/b4c6c6b4-9108-4b49-ba71-f2bd256bdf1f)
+
+## Step 1 - Turn off the outputs in MO2
+
+Somewhere near the bottom of the mod list is going to be two mods you will need to turn off. They will probably have something like DynDOLOD, Texgen, and/or output in their name. You will need to turn those off. After that check the top right of MO2 and click on the explanation mark. Check if there is a warning in there about missing master in there.
+
+![25](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/f1c03ac6-665e-4973-813b-8c946a2b9db8)
+![24](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/8d1a4f88-02ab-4e89-ab18-70d317f77af1)
+
+If this is the case you will need to find these plugins in the load order and temporarily turn them off. The search function can help with finding them in the list. 
+
+![26](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/8ade0a18-5738-491b-9cfb-ee50c8554d84)
+
+## Step 2 - Running TexGen
+
+TexGen creates all the textures that are used by DynDOLOD. Open it in MO2 and check for the following settings. You will want to make sure Grass and HD Tree are turned off. For the Steam Deck you will also want to lower to resolutions, to something around 720p or 1080p. Click on start to begin, this will take a couple of minutes. When it’s done click on Zip and Exit. You will likely find this zip fill in (install folder)/tools/DynDOLOD\TexGen_Output or an alternative location that you choose in TexGen. Drag this zip file into MO2 and place it under the included TexGen output, then turn it on.
+
+![27](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/465efa42-dc19-4a76-8013-b7a0181754d9)
+![35](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/f2d2de01-03dd-4b96-a1d4-c3d01ba53d0d)
+
+## Step 3 - Running DynDOLOD
+
+Open DynDOLOD in MO2 and when it’s done loading click on Advanced Mode if you don’t get the full menu. First click on Low or Medium in the top left, for the Steam Deck I would recommend sticking to Low. Then make sure that both Grass LOD and Upgrade NearGrid are both turned off. For the trees make sure only Tree LOD is selected. Lastly check the top left and make sure that at least Tamriel (Skyrim) is selected, these are all the worldspaces DynDOLOD will generate the Lods for. IF you want to play around more with the settings, I would also highly recommend learning what they do here: https://dyndolod.info/Help/Advanced-Mode.
+
+![30](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/9ee1c2d3-6be4-46b8-961d-40df9ac5f556)
+
+Now click on OK and now you will need to wait for at least an hour and maybe more, when done click on Zip and Exit. You will likely find this zip fill in (install folder)/tools/DynDOLOD\DynDOLOD_Output or an alternative location that you choose in DynDOLOD. Drag this zip file into MO2 and place it under the included DynDOLOD output, then turn it on. Make sure the .esp and .esm from DynDOLOD are in the same place in the load order as they were at the start and are toggled on. You can peek at the built in profile to learn where they were in the load order. Also don’t forget to turn on the plugins you might have disabled in the first part
+
+# Removing mods from a list (Skyrim SE/Fallout 4)
+Removing mods from a list is your last resort and not something I would recommend you do. There is a lot you can break and YOU are responsible for any changes/removals you make. The steps you need to take are also something that is highly dependent on the list and mod you are trying to remove. But here is a list of some tips and things to be aware of.
+
+* Most textures can be safely removed, because they don’t have any plugins. They are just a collection of texture files. You can check by double clicking the mod in MO2 and looking under the Optional ESPs tab, if there are no .esp, .esm, or .esl you are safe.
+
+![23](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/61a2400e-2ac3-4c3d-9415-4dcbd5834c83)
+
+* First you will want to look for mods that are both heavy on performance and relatively easy to remove. Like 4k/8k texture mods or Grass Cache, but you will need to use your own judgment for that.
+
+* The biggest problem you will run into when removing stuff from a list is missing masters from other mods or patches. MO2 will show you this in the top right with an explanation mark and will also tell you what plugins are missing there master.
+
+![25](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/be080235-2da9-44d1-895d-a82897b1f8d7)
+![24](https://github.com/Ouruboros/Wabbajack-Modlist-Linux/assets/163720224/30efdfb8-f74c-425c-a42e-fa47da2650c4)
+
+* In some cases the missing master comes from a DynDOLOD output, Synthesis output or other patching program. In this case you can just rerun those tools.
+
+* In other cases it involves a patch between mods that you might no longer need, you can just turn those off. Depending on what you mod you removed
+
+* You can try the following guides to help resolve the issue. First start with Making an empty esp: https://www.canva.com/design/DAF10-6Maj0/dtRmf4QivMqNAV6q7yhCJQ/edit and follow that up with Basic SSE Editing: https://www.canva.com/design/DAF10pUrC0Y/KmR7s0xcYKjj_W_ZDPblsQ/edit. -Warning- this is a destructive process -Warning-.Thanks to Setlot in Jolly Co-OP for making these guides.
+
+* Alternatively you can use xedith to remove the master requirement from a plugging. This is the way I personally do it. Check out this guide: https://github.com/LivelyDismay/Learn-To-Mod/blob/main/lessons/Remove%20a%20Master.md. -Warning- this is a destructive process -Warning-.
+
